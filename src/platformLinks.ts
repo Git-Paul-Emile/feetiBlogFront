@@ -16,10 +16,9 @@ const storeUrl = readUrl(
 export const platformLinks = {
   store: storeUrl,
   play: readUrl(import.meta.env.VITE_FEETIPLAY_URL, "https://www.feetiplay.com"),
-  // Fééti Access et Na Fééti n'ont pas encore de sous-domaine dédié (cf. FEETI-SPEC-DNS-001) :
-  // on pointe vers la page produit du blog et vers l'espace fidélité de Fééti Store en attendant.
-  access: readUrl(import.meta.env.VITE_FEETIACCESS_URL, "/produits/acces"),
-  naFeeti: readUrl(import.meta.env.VITE_NAFEETI_URL, `${storeUrl}/feeti-na-feeti`),
+  // Sous-domaines qui redirigent vers les pages de présentation de Fééti Store.
+  access: readUrl(import.meta.env.VITE_FEETIACCESS_URL, "https://access.feetistore.com"),
+  naFeeti: readUrl(import.meta.env.VITE_NAFEETI_URL, "https://na.feetistore.com"),
   /** API publique de Fééti Store (newsletter, contact, catégories, événements). */
   storeApi: readUrl(import.meta.env.VITE_FEETISTORE_API_URL, "https://back-feeti-tbbh.onrender.com"),
 };
