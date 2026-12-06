@@ -1,36 +1,65 @@
 import { useRef } from "react";
+import { storePages } from "../../../platformLinks";
+import { useStoreCategories } from "../../store/store.queries";
+import { FeaturedEvents } from "./FeaturedEvents";
 
 const assetPath = "/assets/trustbar";
 
-const categories = [
-  { label: "Cinema", icon: "64ab6.svg", featured: true },
-  { label: "Concert", icon: "dd415.svg" },
-  { label: "Art", icon: "ca5e8.svg" },
-  { label: "Music", icon: "597a7.svg" },
-  { label: "Brunches", icon: "5f64a.svg" },
-  { label: "Sport", icon: "12761.svg" },
-  { label: "Scientific", icon: "b22ed.svg", featured: true },
-  { label: "Business", icon: "af92e.svg", featured: true },
-  { label: "Technology", icon: "d7aea.svg" },
-  { label: "Realstate", icon: "d4740.svg", featured: true },
-  { label: "Automotive", icon: "c5582.svg" },
-  { label: "Medicine", icon: "40014.svg" },
-  { label: "Fashion", icon: "e1954.svg" },
-  { label: "Outdoor", icon: "269ed.svg" },
-  { label: "Education", icon: "a5ede.svg", featured: true },
-  { label: "Design", icon: "972db.svg" },
-  { label: "Nightlife", icon: "850c0.svg" },
-  { label: "Zoo", icon: "ca5e8.svg" },
+/** Icône du bandeau pour chaque slug de catégorie de Fééti Store. */
+const iconBySlug: Record<string, string> = {
+  musique: "597a7.svg",
+  concert: "dd415.svg",
+  festival: "597a7.svg",
+  jazz: "597a7.svg",
+  theatre: "ca5e8.svg",
+  "art-culture": "ca5e8.svg",
+  danse: "850c0.svg",
+  cinema: "64ab6.svg",
+  sport: "12761.svg",
+  competition: "12761.svg",
+  conference: "b22ed.svg",
+  formation: "a5ede.svg",
+  forum: "af92e.svg",
+  tech: "d7aea.svg",
+  gastronomie: "5f64a.svg",
+  humour: "ca5e8.svg",
+  soiree: "850c0.svg",
+};
+const defaultIcon = "ca5e8.svg";
+
+/** Catégories initiales de Fééti Store, affichées si l'API est momentanément injoignable. */
+const fallbackCategories = [
+  { name: "Musique", slug: "musique" },
+  { name: "Concert", slug: "concert" },
+  { name: "Festival", slug: "festival" },
+  { name: "Théâtre", slug: "theatre" },
+  { name: "Art & Culture", slug: "art-culture" },
+  { name: "Danse", slug: "danse" },
+  { name: "Cinéma", slug: "cinema" },
+  { name: "Sport", slug: "sport" },
+  { name: "Conférence", slug: "conference" },
+  { name: "Formation", slug: "formation" },
+  { name: "Forum", slug: "forum" },
+  { name: "Tech", slug: "tech" },
+  { name: "Gastronomie", slug: "gastronomie" },
+  { name: "Humour", slug: "humour" },
+  { name: "Soirée", slug: "soiree" },
 ];
 
 export function TrustBar() {
   const rail = useRef<HTMLDivElement>(null);
+  const categoriesQuery = useStoreCategories();
+  const categories =
+    categoriesQuery.data && categoriesQuery.data.length > 0
+      ? categoriesQuery.data.filter((category) => category.slug !== "autre")
+      : fallbackCategories;
 
   const scroll = (direction: -1 | 1) => {
     rail.current?.scrollBy({ left: direction * 460, behavior: "smooth" });
   };
 
   return (
+    <>
     <section className="trust-bar category-scroller" aria-label="Catégories d’événements">
       <style>{`
         @font-face {
@@ -181,15 +210,10 @@ export function TrustBar() {
 
       <div className="category-rail" ref={rail}>
         {categories.map((category) => (
-          <button
-            className="category-chip"
-            data-featured={category.featured ? "true" : "false"}
-            type="button"
-            key={category.label}
-          >
-            <img src={`${assetPath}/${category.icon}`} alt="" />
-            <span>{category.label}</span>
-          </button>
+          <a className="category-chip" href={storePages.events(category.name)} key={category.slug}>
+            <img src={`${assetPath}/${iconBySlug[category.slug] ?? defaultIcon}`} alt="" />
+            <span>{category.name}</span>
+          </a>
         ))}
       </div>
 
@@ -202,5 +226,7 @@ export function TrustBar() {
         <img src={`${assetPath}/ef8e2.svg`} alt="" />
       </button>
     </section>
+    <FeaturedEvents />
+    </>
   );
 }

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { AppLink } from "../../../components/ui/AppLink";
 import { CtaSection } from "../../../components/ui/CtaSection";
 import { DashboardVisual } from "../../../components/ui/DashboardVisual";
-import { platformLinks } from "../../../platformLinks";
+import { isExternalUrl, platformUrlForProduct } from "../../../platformLinks";
 import { useProducts, useProduct } from "../products.queries";
 import type { Product } from "../products.types";
 import {
@@ -10,6 +10,7 @@ import {
   ContentError,
   ContentLoading,
 } from "../../../components/feedback/ContentStates";
+import { usePageMeta } from "../../../lib/seo";
 
 export function ProductRoutePage({ slug }: { slug: string }) {
   const productQuery = useProduct(slug);
@@ -22,7 +23,13 @@ export function ProductRoutePage({ slug }: { slug: string }) {
 }
 
 export function ProductPage({ product, products }: { product: Product; products: Product[] }) {
-  const productUrl = product.slug === "play" ? platformLinks.play : platformLinks.ticket;
+  usePageMeta({
+    title: product.name,
+    description: product.description,
+    path: `/produits/${product.slug}`,
+    image: product.image,
+  });
+  const productUrl = platformUrlForProduct(product.slug);
   const others = products.filter((item) => item.slug !== product.slug).slice(0, 3);
   return (
     <>
@@ -145,17 +152,7 @@ export function ProductPage({ product, products }: { product: Product; products:
           </div>
           <div className="other-grid">
             {others.map((item) => (
-              <AppLink
-                href={`/produits/${item.slug}`}
-                key={item.slug}
-                style={{ "--accent": item.accent, "--soft": item.soft } as CSSProperties}
-              >
-                <h3>{item.name}</h3>
-                <p>{item.eyebrow}</p>
-                <b>
-                  Découvrir <span>↗</span>
-                </b>
-              </AppLink>
+              <OtherProductCard key={item.slug} product={item} />
             ))}
           </div>
         </section>
@@ -172,5 +169,29 @@ export function ProductPage({ product, products }: { product: Product; products:
         <CtaSection />
       </main>
     </>
+  );
+}
+
+/** Carte « Toute la suite » : renvoie vers le site de la plateforme correspondante. */
+function OtherProductCard({ product }: { product: Product }) {
+  const href = platformUrlForProduct(product.slug);
+  const style = { "--accent": product.accent, "--soft": product.soft } as CSSProperties;
+  const content = (
+    <>
+      <h3>{product.name}</h3>
+      <p>{product.eyebrow}</p>
+      <b>
+        Découvrir <span>↗</span>
+      </b>
+    </>
+  );
+  return isExternalUrl(href) ? (
+    <a href={href} style={style}>
+      {content}
+    </a>
+  ) : (
+    <AppLink href={href} style={style}>
+      {content}
+    </AppLink>
   );
 }

@@ -5,8 +5,14 @@ import {
   ContentLoading,
 } from "../../../components/feedback/ContentStates";
 import { useArticles } from "../content.queries";
+import { usePageMeta } from "../../../lib/seo";
 
 export function BlogPage() {
+  usePageMeta({
+    title: "Articles",
+    description: "Bonnes pratiques, tendances et retours d’expérience pour faire grandir vos événements.",
+    path: "/blog",
+  });
   const articlesQuery = useArticles();
   if (articlesQuery.isPending) return <ContentLoading label="Chargement des articles…" />;
   if (articlesQuery.isError) return <ContentError />;

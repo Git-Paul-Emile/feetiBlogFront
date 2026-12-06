@@ -8,6 +8,8 @@ import { AdminRegistrationPage } from "../features/auth/AdminRegistrationPage";
 import { AdminEmailVerificationPage } from "../features/auth/AdminEmailVerificationPage";
 import { AdminArticlesPage } from "../features/content/pages/AdminArticlesPage";
 import { RegiePage } from "../features/regie/pages/RegiePage";
+import { ContactPage } from "../features/contact/ContactPage";
+import { isAdminPath, isAdminSite } from "./siteMode";
 import { usePathname } from "../hooks/usePathname";
 import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
@@ -19,9 +21,13 @@ export function AppRouter() {
   const articleMatch = path.match(/^\/blog\/([^/]+)\/?$/);
   const articleSlug = articleMatch?.[1];
 
+  // Les écrans d'administration n'existent pas sur le site public.
+  if (!isAdminSite && isAdminPath(path)) return <NotFoundPage />;
+
   if (path === "/" || path === "") return <HomePage />;
   if (path === "/tutoriels") return <TutorialsPage />;
   if (path === "/blog") return <BlogPage />;
+  if (path === "/contact") return <ContactPage />;
   if (path === "/connexion") return <AdminLoginPage />;
   if (path === "/inscription") return <AdminRegistrationPage />;
   if (path === "/verifier-email") return <AdminEmailVerificationPage />;

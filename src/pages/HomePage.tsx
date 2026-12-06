@@ -5,8 +5,10 @@ import { ProductsSection } from "../features/home/components/ProductsSection";
 import { RegieSection } from "../features/home/components/RegieSection";
 import { ResourcesSection } from "../features/home/components/ResourcesSection";
 import { TrustBar } from "../features/home/components/TrustBar";
+import { usePageMeta } from "../lib/seo";
 
 export function HomePage() {
+  usePageMeta({ path: "/" });
   return (
     <main>
       <HomeHero />

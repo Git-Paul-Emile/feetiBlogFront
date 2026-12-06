@@ -1,12 +1,51 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "https://feetiblogback.onrender.com/api/v1/seo/sitemap.xml"
+    },
+    {
       "source": "/api/v1/:path*",
       "destination": "https://feetiblogback.onrender.com/api/v1/:path*"
     },
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog-admin\\..*"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(connexion|inscription|verifier-email)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

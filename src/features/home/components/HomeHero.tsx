@@ -15,7 +15,7 @@ export function HomeHero() {
           transformer une idée en expérience inoubliable.
         </p>
         <div className="hero-actions">
-          <a className="button button-green" href={platformLinks.ticket}>
+          <a className="button button-green" href={platformLinks.store}>
             Créer un événement <span>↗</span>
           </a>
           <a href="#produits" className="text-link">

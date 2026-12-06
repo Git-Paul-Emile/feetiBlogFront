@@ -53,36 +53,11 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font:
-    800 26px/1 "Manrope",
-    sans-serif;
-  letter-spacing: -0.07em;
 }
-.logo-mark {
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  background: #16bda0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 2px;
-  padding-bottom: 7px;
-}
-.logo-mark i {
+.logo img {
   display: block;
-  width: 3px;
-  border-radius: 4px;
-  background: #111;
-  height: 7px;
-  transform: rotate(-12deg);
-}
-.logo-mark i:nth-child(2) {
-  height: 11px;
-}
-.logo-mark i:nth-child(3) {
-  height: 15px;
+  height: clamp(26px, 2.4vw, 32px);
+  width: auto;
 }
 .site-header nav {
   display: flex;
@@ -1024,9 +999,6 @@ footer {
   color: white;
   border-top: 1px solid #353632;
   padding: 75px max(32px, calc((100vw - min(1380px, calc(100vw - 64px))) / 2));
-}
-footer .logo-mark {
-  background: #16bda0;
 }
 .footer-top {
   display: flex;
@@ -2974,4 +2946,156 @@ footer .logo-mark {
   .regie-process {
     padding: 65px 25px;
   }
+}
+
+/* ── Page Contact ─────────────────────────────────────────────── */
+.contact-page {
+  width: var(--page);
+  margin: 60px auto 130px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: start;
+}
+.contact-intro h1 {
+  margin: 18px 0;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 0.98;
+}
+.contact-intro p {
+  color: #62635e;
+  line-height: 1.6;
+  max-width: 48ch;
+}
+.contact-help a {
+  color: #141414;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact-card {
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 24px;
+  background: #f1f1eb;
+}
+.contact-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.contact-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.contact-card input,
+.contact-card select,
+.contact-card textarea {
+  width: 100%;
+  border: 1px solid #cccdc5;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #111;
+  font: 400 15px/1.5 "DM Sans", sans-serif;
+}
+.contact-card textarea {
+  resize: vertical;
+}
+.contact-card .button {
+  width: fit-content;
+  min-height: 48px;
+}
+.contact-card .button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.contact-trap {
+  display: none;
+}
+.contact-success h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 0 0 12px;
+}
+.contact-success p {
+  color: #62635e;
+  margin: 0 0 24px;
+}
+@media (max-width: 900px) {
+  .contact-page {
+    grid-template-columns: 1fr;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Événements à la une (sous les catégories) ────────────────── */
+.featured-events {
+  width: var(--page);
+  margin: 48px auto 0;
+}
+.featured-events-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.featured-events-heading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1;
+}
+.featured-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.featured-event {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4e5df;
+  transition: transform 0.25s;
+}
+.featured-event:hover {
+  transform: translateY(-4px);
+}
+.featured-event img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #e8e9e3;
+}
+.featured-event div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 20px;
+}
+.featured-event small {
+  color: #16bda0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.featured-event h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.featured-event p {
+  margin: 0;
+  color: #65665f;
+  font-size: 13px;
 }

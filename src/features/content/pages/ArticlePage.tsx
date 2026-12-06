@@ -7,6 +7,7 @@ import {
   ContentLoading,
 } from "../../../components/feedback/ContentStates";
 import { useArticle } from "../content.queries";
+import { usePageMeta } from "../../../lib/seo";
 
 export function ArticleRoutePage({ slug }: { slug: string }) {
   const articleQuery = useArticle(slug);
@@ -18,6 +19,13 @@ export function ArticleRoutePage({ slug }: { slug: string }) {
 }
 
 export function ArticlePage({ article }: { article: Article }) {
+  usePageMeta({
+    title: article.title,
+    description: article.excerpt,
+    path: `/blog/${article.slug}`,
+    image: article.image,
+    type: "article",
+  });
   return (
     <main className="article-page">
       <header className="article-header">
@@ -64,7 +72,7 @@ export function ArticlePage({ article }: { article: Article }) {
               Transformez ces conseils en plan d’action, partagez-le avec votre équipe et mesurez
               les résultats depuis Feeti.
             </p>
-            <a className="button button-dark" href={platformLinks.ticket}>
+            <a className="button button-dark" href={platformLinks.store}>
               Créer avec Feeti <span>↗</span>
             </a>
           </div>

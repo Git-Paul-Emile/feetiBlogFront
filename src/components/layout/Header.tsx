@@ -1,15 +1,13 @@
 import { useState } from "react";
-import { platformLinks } from "../../platformLinks";
 import { AppLink } from "../ui/AppLink";
 import { Logo } from "../ui/Logo";
 import { useAdminLogout, useAdminSession } from "../../features/auth/auth.queries";
 import { navigate } from "../../router/navigate";
+import { isAdminSite } from "../../router/siteMode";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const sessionQuery = useAdminSession();
-  const logoutMutation = useAdminLogout();
-  const admin = sessionQuery.data?.admin;
+  const close = () => setOpen(false);
   return (
     <header className="site-header">
       <Logo />
@@ -17,45 +15,50 @@ export function Header() {
         Menu
       </button>
       <nav className={open ? "nav-open" : ""}>
-        <a href="/#produits" onClick={() => setOpen(false)}>
+        <a href="/#produits" onClick={close}>
           Produits
         </a>
-        <AppLink href="/tutoriels" onClick={() => setOpen(false)}>
+        <AppLink href="/tutoriels" onClick={close}>
           Tutoriels
         </AppLink>
-        <AppLink href="/blog" onClick={() => setOpen(false)}>
+        <AppLink href="/blog" onClick={close}>
           Blog
         </AppLink>
-        <a href={platformLinks.ticket} onClick={() => setOpen(false)}>
-          Feeti Ticket
-        </a>
-        <a href={platformLinks.play} onClick={() => setOpen(false)}>
-          Feeti Play
-        </a>
-        {admin ? (
-          <>
-            <AppLink href="/admin/articles" onClick={() => setOpen(false)}>
-              Gérer le blog
-            </AppLink>
-            <button
-              type="button"
-              onClick={() => {
-                logoutMutation.mutate(undefined, { onSuccess: () => navigate("/") });
-                setOpen(false);
-              }}
-            >
-              Se déconnecter
-            </button>
-          </>
-        ) : (
-          <AppLink href="/connexion" onClick={() => setOpen(false)}>
-            Connexion admin
-          </AppLink>
-        )}
+        {isAdminSite ? <AdminNav onNavigate={close} /> : null}
       </nav>
-      <a className="button button-dark header-cta" href="mailto:hello@feeti.co">
+      <AppLink className="button button-dark header-cta" href="/contact">
         Parler à l’équipe <span>↗</span>
-      </a>
+      </AppLink>
     </header>
+  );
+}
+
+/** Liens d'administration : rendus uniquement sur le sous-domaine d'administration. */
+function AdminNav({ onNavigate }: { onNavigate: () => void }) {
+  const sessionQuery = useAdminSession();
+  const logoutMutation = useAdminLogout();
+  const admin = sessionQuery.data?.admin;
+  if (!admin) {
+    return (
+      <AppLink href="/connexion" onClick={onNavigate}>
+        Connexion
+      </AppLink>
+    );
+  }
+  return (
+    <>
+      <AppLink href="/admin/articles" onClick={onNavigate}>
+        Gérer le blog
+      </AppLink>
+      <button
+        type="button"
+        onClick={() => {
+          logoutMutation.mutate(undefined, { onSuccess: () => navigate("/connexion") });
+          onNavigate();
+        }}
+      >
+        Se déconnecter
+      </button>
+    </>
   );
 }

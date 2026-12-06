@@ -6,8 +6,14 @@ import {
   ContentLoading,
 } from "../../../components/feedback/ContentStates";
 import { useTutorials } from "../content.queries";
+import { usePageMeta } from "../../../lib/seo";
 
 export function TutorialsPage() {
+  usePageMeta({
+    title: "Tutoriels vidéo",
+    description: "Tutoriels vidéo pour créer, vendre et diffuser vos événements avec Fééti.",
+    path: "/tutoriels",
+  });
   const tutorialsQuery = useTutorials();
   const [selected, setSelected] = useState(0);
   if (tutorialsQuery.isPending) return <ContentLoading label="Chargement des tutoriels…" />;

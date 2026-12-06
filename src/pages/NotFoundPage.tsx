@@ -1,6 +1,8 @@
 import { AppLink } from "../components/ui/AppLink";
+import { usePageMeta } from "../lib/seo";
 
 export function NotFoundPage() {
+  usePageMeta({ title: "Page introuvable", noindex: true });
   return (
     <>
       <main className="not-found">

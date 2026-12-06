@@ -1,6 +1,7 @@
 import type { InfoPageContent } from "../content.types";
 import { ContentError, ContentLoading } from "../../../components/feedback/ContentStates";
 import { useInfoPage } from "../content.queries";
+import { usePageMeta } from "../../../lib/seo";
 
 export function InfoRoutePage({ slug }: { slug: string }) {
   const pageQuery = useInfoPage(slug);
@@ -13,6 +14,7 @@ export function InfoRoutePage({ slug }: { slug: string }) {
 }
 
 export function InfoPage({ page }: { page: InfoPageContent }) {
+  usePageMeta({ title: page.title, description: page.intro });
   return (
     <>
       <main className="info-page">

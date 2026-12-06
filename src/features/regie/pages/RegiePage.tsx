@@ -1,4 +1,11 @@
+import { usePageMeta } from "../../../lib/seo";
+
 export function RegiePage() {
+  usePageMeta({
+    title: "Régie publicitaire",
+    description: "Faites connaître votre marque auprès du public des événements Fééti.",
+    path: "/regie",
+  });
   return (
     <main>
       <section className="regie-page-hero">

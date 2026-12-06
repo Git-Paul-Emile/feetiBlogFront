@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /verifier-email
+Disallow: /admin/
+
+Sitemap: https://blog.feetistore.com/sitemap.xml

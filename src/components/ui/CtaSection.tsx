@@ -11,7 +11,7 @@ export function CtaSection() {
       </h2>
       <p>Créez votre événement avec Feeti ou échangez avec notre équipe.</p>
       <div>
-        <a className="button button-green" href={platformLinks.ticket}>
+        <a className="button button-green" href={platformLinks.store}>
           Commencer maintenant <span>↗</span>
         </a>
         <a className="button button-outline" href="mailto:hello@feeti.co">
